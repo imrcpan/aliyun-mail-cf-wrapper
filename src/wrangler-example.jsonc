@@ -1,0 +1,39 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "msg",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-09-27",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"secrets_store_secrets": [
+		{
+			"binding": "aliyun_ak_msg_user",
+			"store_id": "YOUR_STORE_ID_HERE",
+			"secret_name": "aliyun_ak_msg_user"
+		},
+		{
+			"binding": "aliyun_ak_msg_key",
+			"store_id": "YOUR_STORE_ID_HERE",
+			"secret_name": "aliyun_ak_msg_key"
+		},
+		{
+			"binding": "aliyun_ak_msg_secret",
+			"store_id": "YOUR_STORE_ID_HERE",
+			"secret_name": "aliyun_ak_msg_secret"
+		},
+		{
+			"binding": "msg_verify_token",
+			"store_id": "YOUR_STORE_ID_HERE",
+			"secret_name": "msg_verify_token"
+		}
+	]
+}
